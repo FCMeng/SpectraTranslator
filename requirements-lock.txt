@@ -1,0 +1,8 @@
+# Versions recorded during training (Python 3.10.20, CUDA 11.8, NVIDIA A100).
+# Versions of the other packages in requirements.txt were not recorded.
+# Install the matching PyTorch build from https://download.pytorch.org/whl/cu118.
+numpy==1.26.4
+pandas==2.3.3
+torch==2.4.1
+rdkit==2026.03.3
+selfies==2.1.1

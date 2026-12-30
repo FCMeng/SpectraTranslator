@@ -1,0 +1,24 @@
+seed: 42
+data:
+  format: qme14s_trainable
+  raw_dir: data/raw/qme14s
+  processed_dir: data/processed/qme14s_700
+  qme14s_paths:
+    ir: data/raw/qme14s/IR_broaden.zip
+    raman: data/raw/qme14s/Raman_broaden.zip
+    metadata: data/raw/qme14s/OPT_186102.h5
+  split: random_canonical_smiles
+  split_seed: 42
+  train_size: 0.8
+  val_size: 0.1
+  test_size: 0.1
+  normalization: max
+  resample_step: 5
+  resample_method: mean
+  quality_filter:
+    enabled: true
+    edge_max_norm_threshold: 0.95
+    low_frequency_max_cm1: 700.0
+    low_frequency_area_threshold: 0.35
+    drop_if_either_modality_fails: true
+    near_zero_threshold: 1.0e-12

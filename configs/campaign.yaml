@@ -1,0 +1,46 @@
+campaign:
+  name: computed_ir_raman_v1
+  data_config: configs/data.yaml
+  processed_dir: data/processed/qme14s_700
+  output_root: outputs
+  config_root: configs/generated
+  manifest_root: data/manifests
+  slurm_root: workflows/slurm/generated
+  directions: [ir_to_raman, raman_to_ir]
+  seeds: [42, 43, 44, 45, 46]
+  bootstrap_replicates: 5000
+training:
+  device: cuda
+  precision: fp32
+  physical_batch_size: 64
+  effective_batch_size: 64
+  epochs: 300
+  early_stopping_patience: 20
+  num_workers: 0
+  gradient_clip_norm: 1.0
+  pin_memory: true
+  output_activation: softplus
+  optimizer: adamw
+  loss_name: composite
+matched_backbone:
+  patch_size: 32
+  hidden_dim: 512
+  num_layers: 8
+  num_heads: 8
+  ff_dim: 1024
+  dropout: 0.1
+  sequence_max_length: 192
+  sequence_layers: 2
+cluster:
+  partition: work1
+  account: ""
+  gpus_per_node: a100:1
+  cpus_per_task: 1
+  memory: 64G
+  time: "24:00:00"
+  max_parallel: 200
+  max_array_size: 1000
+release:
+  software_license: MIT
+  repository_url: TO_BE_ASSIGNED
+  archive_doi: TO_BE_ASSIGNED
